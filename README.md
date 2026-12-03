@@ -1,36 +1,119 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Testimony Chapel International — Iyana Ipaja
 
-## Getting Started
+The church's website, and the dashboard the church edits it from.
 
-First, run the development server:
+Next.js (App Router) · Supabase (Postgres + Auth) · Cloudinary (images) ·
+Paystack (online giving).
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+---
+
+## The one rule this is built on
+
+**Nothing the church will ever want to change lives in the code.** Not the
+service times, not the pastor's name, not the colours, not a line of copy. All
+of it is a row in Postgres, edited at `/admin`. The people who run this church
+are not going to open a pull request to fix a typo in their address.
+
+## What is deliberately empty
+
+The site ships with no pastor, no address, no phone number, no service times and
+no photographs, because **none of those were known when it was built** — the
+Instagram account is behind a login wall and there is no other public source.
+
+Every one of them is a checkable fact about real people and a real building, so
+none was invented. A blank field is left OFF the public pages rather than printed
+as an empty row, and `/admin` opens on a checklist of what is still missing.
+
+Put another way: a made-up phone number on a church website is a person standing
+outside a locked gate, and a made-up pastor is not something you can take back.
+
+## Setting it up
+
+### 1. Database
+
+Open the Supabase dashboard → SQL Editor, paste all of
+[`supabase/schema.sql`](supabase/schema.sql), run it. It is re-runnable, so
+running it twice is a no-op rather than an error.
+
+### 2. The first admin
+
+Signing in and being allowed to rewrite the home page are different things, so
+Supabase Auth users are **not** automatically admins.
+
+1. Authentication → Users → **Add user**, with an email and password.
+2. Copy that user's UUID.
+3. SQL Editor:
+
+```sql
+insert into admins (user_id, email, name)
+values ('<uuid>', '<email>', 'Pastor's name');
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+They can now sign in at `/admin`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 3. Environment
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Copy `.env.example` to `.env.local` and fill it in. **Read the comments in that
+file before pasting anything** — the split between `NEXT_PUBLIC_*` and the rest
+is the entire security model:
 
-## Learn More
+- `NEXT_PUBLIC_*` is compiled into the browser bundle. Public, by design.
+- `SUPABASE_SERVICE_ROLE_KEY` **bypasses every security policy** and can read
+  every donation and every prayer request.
+- `CLOUDINARY_API_SECRET` can delete the church's whole media library.
 
-To learn more about Next.js, take a look at the following resources:
+Those two never get a `NEXT_PUBLIC_` prefix and never go in this repository.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 4. Image uploads
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Cloudinary → Settings → Upload → **Add upload preset**, set signing mode to
+**Unsigned**, and put its name in `NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET`. An
+unsigned preset is the one Cloudinary credential that is safe to publish: it can
+only create, into the folder the preset pins, and it cannot read or delete.
 
-## Deploy on Vercel
+Without it the admin still works — the image fields accept a pasted Cloudinary
+id or a full URL.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### 5. Online giving
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Set `PAYSTACK_SECRET_KEY`. Until it is set, the giving page says card giving is
+not switched on and shows the bank transfer details instead, rather than
+offering a button that fails.
+
+Use `sk_test_...` until the church is ready to take real money.
+
+```bash
+npm install
+npm run dev     # http://localhost:3000
+```
+
+## How it is put together
+
+| Where | What |
+| --- | --- |
+| `supabase/schema.sql` | Tables, row level security, and the seed. **Read the security notes at the top.** |
+| `src/lib/env.ts` | Every environment value, split by where it is allowed to go |
+| `src/lib/supabase.ts` | Server + service-role clients. `import "server-only"` makes a leak a build error |
+| `src/lib/supabase-browser.ts` | The browser client, in its own file for that reason |
+| `src/lib/content.ts` | Every public read. No page writes its own query, so no page forgets to filter drafts |
+| `src/lib/cloudinary.ts` | Public id → sized delivery URL; video link → embed |
+| `src/components/admin/record-editor.tsx` | One editor, reused for every list |
+| `src/app/api/giving/*` | Paystack: start writes a pending row first, verify is the only thing that may mark success |
+
+### Security, in one paragraph
+
+The browser holds the anon key and can **read** published content and **insert**
+a message or prayer request — nothing else. Every write requires a signed-in user
+whose id is in `admins`, enforced by Postgres policies, not by the dashboard's
+own check. Donations and prayer requests are readable only by an admin. The
+service key is used in exactly one place: recording a gift from a payment
+callback, where no user is the author.
+
+## Still to do
+
+- Fill in everything `/admin` lists as missing — see above.
+- Set the church's real colours in Church details; the current ones are a
+  neutral default, not the church's brand.
+- Paystack keys, once the church's bank account is connected.
+- A receipt email after a successful gift. Nothing is sent today beyond
+  Paystack's own.

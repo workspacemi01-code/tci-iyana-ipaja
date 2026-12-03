@@ -1,26 +1,144 @@
 @import "tailwindcss";
 
+/*
+ * Brand colours arrive from the DATABASE, not from this file.
+ *
+ * layout.tsx reads site_settings and writes --brand and --accent onto <html>,
+ * so changing the church's colours is a field in /admin rather than a deploy.
+ * The values here are the fallback for the first paint and for a build with no
+ * database reachable.
+ *
+ * Everything else is a token. Components never name a colour directly, so the
+ * dark theme is a redefinition of this block rather than a second set of rules.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --brand: #1b3a5c;
+  --accent: #c9a227;
+
+  --paper: #ffffff;
+  --paper-2: #f6f7f9;
+  --ink: #15191e;
+  --ink-2: #5a6472;
+  --line: #e3e7ec;
+  --on-brand: #ffffff;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
+/* Three states, not two: an explicit choice stamps data-theme, and the default
+   "system" setting stamps nothing at all — which is what most visitors have. */
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  :root:not([data-theme="light"]) {
+    --paper: #0e1116;
+    --paper-2: #161b22;
+    --ink: #e9edf2;
+    --ink-2: #9aa5b3;
+    --line: #262d36;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+:root[data-theme="dark"] {
+  --paper: #0e1116;
+  --paper-2: #161b22;
+  --ink: #e9edf2;
+  --ink-2: #9aa5b3;
+  --line: #262d36;
+}
+
+@layer base {
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    /* Explicit: the page composites over whatever the host paints. */
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body), ui-sans-serif, system-ui, -apple-system,
+      "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display), Georgia, "Times New Roman", serif;
+    text-wrap: balance;
+    margin: 0;
+  }
+
+  /* Inherited, so a link inside a dark button is not forced blue.
+     The cascade bites here: an UNLAYERED `a { color: ... }` beats every
+     Tailwind utility, which is exactly how a button's label goes invisible.
+     Inside @layer base, utilities stay in charge. */
+  a { color: inherit; }
+
+  img { max-width: 100%; height: auto; }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 1120px;
+    margin-inline: auto;
+    /* Never a `padding` shorthand — it would zero the side gutter that keeps
+       text off the edge of a phone screen. */
+    padding-inline: 16px;
+  }
+
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 8px;
+    padding: 11px 20px;
+    font-weight: 600;
+    font-size: 15px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .btn-brand  { background: var(--brand);  color: var(--on-brand); }
+  .btn-accent { background: var(--accent); color: #1a1403; }
+  .btn-ghost  { border-color: var(--line); background: var(--paper); color: var(--ink); }
+
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+
+  .field {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--paper);
+    color: var(--ink);
+    padding: 9px 11px;
+    font: inherit;
+  }
+
+  .prose p {
+    margin: 0 0 1em;
+    line-height: 1.7;
+    color: var(--ink-2);
+    /* Running text stays near 65 characters however wide the screen gets. */
+    max-width: 68ch;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
