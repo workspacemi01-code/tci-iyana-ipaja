@@ -40,16 +40,30 @@ running it twice is a no-op rather than an error.
 Signing in and being allowed to rewrite the home page are different things, so
 Supabase Auth users are **not** automatically admins.
 
-1. Authentication → Users → **Add user**, with an email and password.
-2. Copy that user's UUID.
-3. SQL Editor:
+1. Authentication → Users → **Add user**, with an email and a password. Tick
+   *Auto Confirm User* so they do not have to click a verification email.
+2. SQL Editor — this looks the account up by email, so there is no UUID to copy
+   and no chance of pasting the wrong one:
 
 ```sql
 insert into admins (user_id, email, name)
-values ('<uuid>', '<email>', 'Pastor's name');
+select id, email, 'Church Admin'
+from auth.users
+where email = 'admin@tci.com'
+on conflict (user_id) do nothing;
+```
+
+Check it took — if this returns no row, the email does not match a user:
+
+```sql
+select a.email, a.name from admins a;
 ```
 
 They can now sign in at `/admin`.
+
+To remove someone's access later, delete their row from `admins`. Their login
+still works; they simply cannot edit anything, which is the point of the two
+being separate.
 
 ### 3. Environment
 
