@@ -40,6 +40,16 @@ running it twice is a no-op rather than an error.
 Signing in and being allowed to rewrite the home page are different things, so
 Supabase Auth users are **not** automatically admins.
 
+Either way works. The dashboard is the supported route; the script is there
+because Supabase's own screens are a lot of clicking for a one-off.
+
+**All in SQL:** run [`supabase/create-admin.sql`](supabase/create-admin.sql).
+It creates the account, the email identity it needs to actually sign in, and
+the `admins` row, and it checks all three. **Read the warning at the top about
+the password before you run it.**
+
+**Or by hand:**
+
 1. Authentication → Users → **Add user**, with an email and a password. Tick
    *Auto Confirm User* so they do not have to click a verification email.
 2. SQL Editor — this looks the account up by email, so there is no UUID to copy
