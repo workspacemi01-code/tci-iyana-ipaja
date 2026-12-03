@@ -1,0 +1,18 @@
+<!-- TCI monogram. Drawn, not photographed: a wordmark is type and geometry, so
+     it can honestly be made here, whereas a photograph of this church cannot.
+     Replace it with the church's real logo in the admin when they supply one. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Testimony Chapel International">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B1F4D"/>
+      <stop offset="1" stop-color="#15356f"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="24" fill="url(#g)"/>
+  <!-- A cross, set behind the letters rather than beside them. -->
+  <rect x="57" y="22" width="6" height="76" rx="3" fill="#C9A227" opacity=".85"/>
+  <rect x="38" y="41" width="44" height="6" rx="3" fill="#C9A227" opacity=".85"/>
+  <text x="60" y="88" text-anchor="middle"
+        font-family="Georgia, 'Times New Roman', serif" font-size="34"
+        font-weight="700" letter-spacing="1" fill="#ffffff">TCI</text>
+</svg>
