@@ -297,6 +297,51 @@ end $$;
 drop policy if exists messages_public_insert on messages;
 create policy messages_public_insert on messages for insert with check (true);
 
+-- ─── Table privileges ────────────────────────────────────────────────────────
+--
+-- The half that row level security does NOT do, and the reason the first
+-- install of this schema answered "permission denied for table site_settings"
+-- to every read.
+--
+-- A policy filters ROWS for a role that already has access to the table. GRANT
+-- is what gives it that access, and Postgres checks the grant FIRST — so a
+-- table with perfect policies and no grant refuses everyone, which looks
+-- exactly like a policy mistake and is not one. Both are needed, and they are
+-- separate mechanisms doing separate jobs.
+--
+-- Written explicitly rather than left to Supabase's default privileges, which
+-- apply to tables created by the API and did not cover these.
+
+grant usage on schema public to anon, authenticated;
+
+-- Readable by the public. This is the content the website is made of.
+grant select on
+  site_settings, service_times, sections, leaders,
+  sermons, events, giving_accounts, giving_funds
+  to anon, authenticated;
+
+-- Anybody may SEND a message or a prayer request. Insert only, and no select
+-- anywhere — so a stranger can write one and only an admin can ever read it.
+grant insert on messages to anon, authenticated;
+
+-- A signed-in user may attempt anything on the editable tables; the policies
+-- above decide whether they are actually an admin. The grant opens the door,
+-- is_admin() is the lock.
+grant select, insert, update, delete on
+  site_settings, service_times, sections, leaders, sermons, events,
+  giving_accounts, giving_funds, messages, admins
+  to authenticated;
+
+-- Donations are never read or written from a browser, under any role. The
+-- payment routes use the service key, which bypasses all of this. Revoked
+-- rather than simply not granted, so a future blanket grant cannot quietly
+-- expose a donor list.
+revoke all on donations from anon, authenticated;
+
+-- Policies call this; PUBLIC has execute by default, named here so it survives
+-- a project that has tightened that default.
+grant execute on function is_admin() to anon, authenticated;
+
 -- ─── Seed: the structure, not invented facts ─────────────────────────────────
 --
 -- Headings and placeholder copy so the site renders something coherent the
