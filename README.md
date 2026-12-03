@@ -59,3 +59,34 @@ security policies in `supabase/schema.sql`.
 ```bash
 python3 -m http.server 8000   # then open http://localhost:8000
 ```
+
+## Deploying
+
+`vercel.json` sets `"framework": null` — this is a **static site**, not a
+Next.js app. The repository was a Next.js app once, and the Vercel project was
+created from it, so its Framework Preset stayed pinned to Next.js and the build
+failed with `NEXT_NO_VERSION`: Vercel looking for a `next` version in a project
+that has no `package.json` at all.
+
+`buildCommand` and `installCommand` are empty **strings** on purpose. An empty
+string overrides the inherited `next build`; omitting the field would leave it
+in place. `outputDirectory` is `.` because `index.html` sits at the repository
+root.
+
+If a deploy still reports `NEXT_NO_VERSION`, the project-level setting is
+winning over this file. Fix it in the dashboard:
+
+**Settings → Build & Deployment → Framework Preset → `Other`**, and check that
+**Root Directory** is blank or `./`.
+
+> Note: `vercel.json` does **not** accept `//` keys as comments — the schema
+> rejects any additional property and the deploy fails with
+> *"should NOT have additional property `//`"*. That is why this explanation is
+> here and not in the file.
+
+### Environment variables
+
+None are needed. A static site has no server to read them. Supabase is
+configured in `assets/js/config.js` with the anon key, which is public by
+design. The service-role key, the Cloudinary API secret and any Paystack secret
+key have no safe home in this project and should not be set anywhere.
