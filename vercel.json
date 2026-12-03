@@ -1,4 +1,39 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+
+  "//": [
+    "framework: null says STATIC SITE, not Next.js.",
+    "",
+    "This repository used to be a Next.js app and the Vercel project was",
+    "created from it, so the Framework Preset was pinned to Next.js. After the",
+    "switch to plain HTML there is no package.json, and the build failed with",
+    "NEXT_NO_VERSION: Vercel was looking for a Next version in a project that",
+    "no longer has one.",
+    "",
+    "Declared here rather than only in the dashboard, so a fresh import or a",
+    "second environment cannot inherit the wrong preset again. The empty",
+    "buildCommand is deliberate - an empty string OVERRIDES the inherited",
+    "`next build`, where omitting the field would leave it in place.",
+    "outputDirectory is the repo root, because index.html sits at the root."
+  ],
+  "framework": null,
+  "buildCommand": "",
+  "outputDirectory": ".",
+  "installCommand": "",
+
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+
+  "headers": [
+    {
+      "//": "The login screens must never be indexed. robots.txt is a request; this header is the half that is actually honoured.",
+      "source": "/(admin|member).html",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "//": "Nothing in /assets is fingerprinted, so a long cache would leave the church waiting to see its own edits.",
+      "source": "/assets/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600, must-revalidate" }]
+    }
+  ]
 }
