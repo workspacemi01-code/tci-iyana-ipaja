@@ -247,3 +247,90 @@ export async function getGivingFunds(): Promise<GivingFund[]> {
       .order("sort_order", { ascending: true }),
   );
 }
+
+// ─── The fuller site ──────────────────────────────────────────────────────────
+
+export type HeroSlide = {
+  id: string;
+  heading: string;
+  subheading: string;
+  image_url: string;
+  link_label: string;
+  link_url: string;
+};
+
+export type Video = {
+  id: string;
+  title: string;
+  description: string;
+  video_url: string;
+  thumb_url: string;
+  category: string;
+  is_live: boolean;
+};
+
+export type GalleryItem = { id: string; caption: string; image_url: string };
+
+export type Testimonial = {
+  id: string;
+  name: string;
+  role: string;
+  body: string;
+  photo_url: string;
+};
+
+export type ImpactStat = { id: string; label: string; value: string };
+
+export type PartnershipTier = {
+  id: string;
+  name: string;
+  amount_kobo: number;
+  cadence: string;
+  description: string;
+  benefits: string[];
+  highlight: boolean;
+};
+
+export async function getHeroSlides(): Promise<HeroSlide[]> {
+  return list<HeroSlide>("hero_slides", (q) =>
+    q.select("*").eq("published", true).order("sort_order", { ascending: true }),
+  );
+}
+
+export async function getVideos(limit = 24): Promise<Video[]> {
+  return list<Video>("videos", (q) =>
+    q
+      .select("*")
+      .eq("published", true)
+      .order("sort_order", { ascending: true })
+      .limit(limit),
+  );
+}
+
+export async function getGallery(limit = 24): Promise<GalleryItem[]> {
+  return list<GalleryItem>("gallery", (q) =>
+    q
+      .select("*")
+      .eq("published", true)
+      .order("sort_order", { ascending: true })
+      .limit(limit),
+  );
+}
+
+export async function getTestimonials(): Promise<Testimonial[]> {
+  return list<Testimonial>("testimonials", (q) =>
+    q.select("*").eq("published", true).order("sort_order", { ascending: true }),
+  );
+}
+
+export async function getImpactStats(): Promise<ImpactStat[]> {
+  return list<ImpactStat>("impact_stats", (q) =>
+    q.select("*").eq("published", true).order("sort_order", { ascending: true }),
+  );
+}
+
+export async function getPartnershipTiers(): Promise<PartnershipTier[]> {
+  return list<PartnershipTier>("partnership_tiers", (q) =>
+    q.select("*").eq("published", true).order("sort_order", { ascending: true }),
+  );
+}

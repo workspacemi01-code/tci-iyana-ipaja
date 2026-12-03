@@ -381,3 +381,116 @@ values
   ('Building Project', 'Replace this description from the admin dashboard.',
    '{500000,1000000,5000000,10000000}', 30)
 on conflict (label) do nothing;
+
+-- ═══════════════════════════════════════════════════════════════════════════
+-- The fuller site: TCI TV, gallery, testimonies, impact, partnership
+-- ═══════════════════════════════════════════════════════════════════════════
+--
+-- Added after the first version, which had a page per topic and not much on any
+-- of them. A ministry site is judged on whether it looks alive: a rotating
+-- hero, faces, numbers, something to watch. All of it rows, same as before.
+
+-- Rotating hero. More than one row makes the home page a slideshow; one row
+-- makes it a static banner. Both are correct, neither needs a deploy.
+create table if not exists hero_slides (
+  id uuid primary key default gen_random_uuid(),
+  heading text not null default '',
+  subheading text not null default '',
+  image_url text not null default '',          -- Cloudinary id OR a full URL
+  link_label text not null default '',
+  link_url text not null default '',
+  sort_order int not null default 0,
+  published boolean not null default true
+);
+
+-- TCI TV. Separate from `sermons` on purpose: a sermon is an archived message
+-- with a preacher and a date, while this is the channel — live services,
+-- praise, short clips. Different shelf, different page.
+create table if not exists videos (
+  id uuid primary key default gen_random_uuid(),
+  title text not null,
+  description text not null default '',
+  video_url text not null default '',
+  thumb_url text not null default '',
+  category text not null default 'Service',    -- Service | Praise | Teaching | Testimony
+  /* Exactly one row should carry this. The watch section leads with it and
+     falls back to the newest video when nothing is live. */
+  is_live boolean not null default false,
+  sort_order int not null default 0,
+  published boolean not null default true,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists gallery (
+  id uuid primary key default gen_random_uuid(),
+  caption text not null default '',
+  image_url text not null default '',
+  sort_order int not null default 0,
+  published boolean not null default true
+);
+
+create table if not exists testimonials (
+  id uuid primary key default gen_random_uuid(),
+  name text not null,
+  role text not null default '',               -- 'Member since 2019'
+  body text not null,
+  photo_url text not null default '',
+  sort_order int not null default 0,
+  published boolean not null default true
+);
+
+-- The counters. Stored as text, not integers: "5,000+" and "12" and "3 states"
+-- are all things a church wants to claim, and only one of them is a number.
+create table if not exists impact_stats (
+  id uuid primary key default gen_random_uuid(),
+  label text not null,
+  value text not null,
+  sort_order int not null default 0,
+  published boolean not null default true
+);
+
+-- Partnership tiers, which is what giving looks like when it is a commitment
+-- rather than a one-off. Amount in kobo, like everything else.
+create table if not exists partnership_tiers (
+  id uuid primary key default gen_random_uuid(),
+  name text not null unique,
+  amount_kobo int not null default 0,
+  cadence text not null default 'monthly',     -- monthly | yearly | once
+  description text not null default '',
+  benefits text[] not null default '{}',
+  highlight boolean not null default false,
+  sort_order int not null default 0,
+  published boolean not null default true
+);
+
+alter table hero_slides enable row level security;
+alter table videos enable row level security;
+alter table gallery enable row level security;
+alter table testimonials enable row level security;
+alter table impact_stats enable row level security;
+alter table partnership_tiers enable row level security;
+
+do $$
+declare t text;
+begin
+  foreach t in array array[
+    'hero_slides','videos','gallery','testimonials','impact_stats','partnership_tiers'
+  ] loop
+    execute format('drop policy if exists %I on %I', t || '_public_read', t);
+    execute format('create policy %I on %I for select using (published)', t || '_public_read', t);
+    execute format('drop policy if exists %I on %I', t || '_admin_all', t);
+    execute format(
+      'create policy %I on %I for all using (is_admin()) with check (is_admin())',
+      t || '_admin_all', t);
+  end loop;
+end $$;
+
+-- The grants the policies sit on top of. Same lesson as above: a policy with no
+-- grant refuses everybody and looks like a policy bug.
+grant select on
+  hero_slides, videos, gallery, testimonials, impact_stats, partnership_tiers
+  to anon, authenticated;
+
+grant select, insert, update, delete on
+  hero_slides, videos, gallery, testimonials, impact_stats, partnership_tiers
+  to authenticated;

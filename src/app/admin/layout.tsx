@@ -18,7 +18,13 @@ import { serverClient } from "@/lib/supabase";
 const TABS = [
   { href: "/admin", label: "Overview" },
   { href: "/admin/settings", label: "Church details" },
+  { href: "/admin/hero", label: "Banner" },
   { href: "/admin/sections", label: "Page text" },
+  { href: "/admin/tv", label: "TCI TV" },
+  { href: "/admin/gallery", label: "Gallery" },
+  { href: "/admin/impact", label: "Impact" },
+  { href: "/admin/testimonials", label: "Testimonies" },
+  { href: "/admin/partnership", label: "Partnership" },
   { href: "/admin/services", label: "Service times" },
   { href: "/admin/leaders", label: "Leadership" },
   { href: "/admin/sermons", label: "Sermons" },

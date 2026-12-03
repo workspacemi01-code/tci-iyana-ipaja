@@ -11,14 +11,18 @@ import { getSettings } from "@/lib/content";
 export const dynamic = "force-dynamic";
 
 export default async function Page() {
-  const [settings, services, leaders, sermons, events, accounts] = await Promise.all([
-    getSettings(),
-    adminRows("service_times", "sort_order"),
-    adminRows("leaders", "sort_order"),
-    adminRows("sermons", "created_at", false),
-    adminRows("events", "starts_at"),
-    adminRows("giving_accounts", "sort_order"),
-  ]);
+  const [settings, services, leaders, sermons, events, accounts, videos, gallery, testimonials] =
+    await Promise.all([
+      getSettings(),
+      adminRows("service_times", "sort_order"),
+      adminRows("leaders", "sort_order"),
+      adminRows("sermons", "created_at", false),
+      adminRows("events", "starts_at"),
+      adminRows("giving_accounts", "sort_order"),
+      adminRows<{ video_url: string }>("videos", "sort_order"),
+      adminRows<{ image_url: string }>("gallery", "sort_order"),
+      adminRows<{ name: string }>("testimonials", "sort_order"),
+    ]);
 
   const checks: [string, boolean, string, string][] = [
     ["Address and phone number", Boolean(settings.address && settings.phone), "/admin/settings", "Church details"],
@@ -28,6 +32,27 @@ export default async function Page() {
     ["At least one sermon", sermons.length > 0, "/admin/sermons", "Sermons"],
     ["Upcoming events", events.length > 0, "/admin/events", "Events"],
     ["Bank account for giving", accounts.length > 0, "/admin/giving", "Giving"],
+    /* These three check for REAL content, not for rows: the seed fills all
+       three with placeholders, so counting rows would tick them on day one and
+       the checklist would be telling the church it was finished. */
+    [
+      "A real video link on TCI TV",
+      videos.some((v) => v.video_url.trim() !== ""),
+      "/admin/tv",
+      "TCI TV",
+    ],
+    [
+      "The church's own photographs",
+      gallery.some((g) => !g.image_url.includes("unsplash.com")),
+      "/admin/gallery",
+      "Gallery",
+    ],
+    [
+      "Real testimonies (the seeded ones are examples)",
+      testimonials.some((t) => !t.name.startsWith("[")),
+      "/admin/testimonials",
+      "Testimonies",
+    ],
   ];
 
   const done = checks.filter(([, ok]) => ok).length;
