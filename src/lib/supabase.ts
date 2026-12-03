@@ -25,12 +25,27 @@ import { cookies } from "next/headers";
 import "server-only";
 import { PUBLIC, SERVER } from "./env";
 
+/**
+ * What Supabase hands `setAll`.
+ *
+ * Annotated rather than inferred: @supabase/ssr stopped exporting the callback
+ * parameter's type in a way TypeScript could infer here, so an upgrade turned
+ * this into an implicit `any` and failed the build. Written out with only the
+ * three fields this code touches, so a future change to their options type
+ * cannot break it again.
+ */
+type CookieToSet = {
+  name: string;
+  value: string;
+  options?: Record<string, unknown>;
+};
+
 export async function serverClient() {
   const store = await cookies();
   return createServerClient(PUBLIC.supabaseUrl, PUBLIC.supabaseAnonKey, {
     cookies: {
       getAll: () => store.getAll(),
-      setAll: (list) => {
+      setAll: (list: CookieToSet[]) => {
         /* A server COMPONENT cannot set cookies; only an action or route
            handler can. Supabase calls this during token refresh in both, so
            the throw is swallowed rather than crashing a page render — the
