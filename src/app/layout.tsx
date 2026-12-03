@@ -7,8 +7,11 @@
  */
 import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
+import { ChurchJsonLd } from "@/components/church-jsonld";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
-import { getSettings } from "@/lib/content";
+import { imageUrl } from "@/lib/cloudinary";
+import { getServiceTimes, getSettings } from "@/lib/content";
+import { PUBLIC } from "@/lib/env";
 import "./globals.css";
 
 /* Self-hosted by next/font, so there is no render-blocking request to Google
@@ -28,14 +31,39 @@ const body = Inter({
 /** Built from the database so the church's own name is the browser tab. */
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSettings();
+  const description =
+    s.tagline ||
+    `${s.church_name}, Iyana Ipaja, Lagos. Service times, sermons, events and giving.`;
+  /* 1200x630 is what WhatsApp, Facebook and X all crop to. Worth getting right:
+     in Lagos a church link is shared in WhatsApp far more than it is found in a
+     search engine, and a link with no preview card looks like spam. */
+  const og = imageUrl(s.hero_public_id, { width: 1200, height: 630 });
+
   return {
+    metadataBase: new URL(PUBLIC.siteUrl),
     title: {
       default: s.tagline ? `${s.church_name} — ${s.tagline}` : s.church_name,
       template: `%s — ${s.church_name}`,
     },
-    description:
-      s.tagline ||
-      `${s.church_name}, Iyana Ipaja, Lagos. Service times, sermons, events and giving.`,
+    description,
+    openGraph: {
+      type: "website",
+      siteName: s.church_name,
+      title: s.church_name,
+      description,
+      url: PUBLIC.siteUrl,
+      locale: "en_NG",
+      ...(og ? { images: [{ url: og, width: 1200, height: 630 }] } : {}),
+    },
+    twitter: {
+      card: og ? "summary_large_image" : "summary",
+      title: s.church_name,
+      description,
+      ...(og ? { images: [og] } : {}),
+    },
+    icons: s.logo_public_id
+      ? { icon: imageUrl(s.logo_public_id, { width: 64, height: 64 }) ?? undefined }
+      : undefined,
   };
 }
 
@@ -44,7 +72,10 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const settings = await getSettings();
+  const [settings, services] = await Promise.all([
+    getSettings(),
+    getServiceTimes(),
+  ]);
 
   return (
     <html
@@ -60,6 +91,7 @@ export default async function RootLayout({
       }
     >
       <body className={`${display.variable} ${body.variable}`}>
+        <ChurchJsonLd settings={settings} services={services} />
         <SiteHeader settings={settings} />
         <main>{children}</main>
         <SiteFooter settings={settings} />
