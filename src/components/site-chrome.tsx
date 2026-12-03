@@ -13,6 +13,7 @@ import { imageUrl } from "@/lib/cloudinary";
 const NAV = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
+  { href: "/tv", label: "TCI TV" },
   { href: "/sermons", label: "Sermons" },
   { href: "/events", label: "Events" },
   { href: "/giving", label: "Give" },

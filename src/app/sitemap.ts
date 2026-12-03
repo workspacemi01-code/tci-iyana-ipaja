@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${PUBLIC.siteUrl}/`, lastModified: now, priority: 1 },
     { url: `${PUBLIC.siteUrl}/about`, lastModified: now, priority: 0.8 },
+    { url: `${PUBLIC.siteUrl}/tv`, lastModified: now, priority: 0.9 },
     { url: `${PUBLIC.siteUrl}/sermons`, lastModified: now, priority: 0.8 },
     { url: `${PUBLIC.siteUrl}/events`, lastModified: now, priority: 0.7 },
     { url: `${PUBLIC.siteUrl}/giving`, lastModified: now, priority: 0.7 },
