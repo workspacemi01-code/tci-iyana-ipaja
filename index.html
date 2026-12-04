@@ -40,7 +40,7 @@
         extend: {
           colors: {
             navy:  { DEFAULT: '#2A166F', light: '#35237F', dark: '#1A0E47' },
-            gold:  { DEFAULT: '#A8201B', light: '#C8352E', dark: '#7E1511' },
+            gold:  { DEFAULT: '#93291F', light: '#AE3C31', dark: '#6E1D16' },
           },
           fontFamily: {
             serif: ['"Archivo Black"', 'Impact', 'sans-serif'],
@@ -110,10 +110,10 @@
         <div class="flex items-center justify-between h-16 lg:h-[4.5rem]">
           <!-- Logo -->
           <a href="#hero" class="flex items-center gap-3 group">
-            <img id="siteLogo" src="assets/img/tci-mark.png" alt="Testimony Chapel International" class="h-10 w-10 lg:h-12 lg:w-12 object-contain" width="48" height="48" />
+            <span class="grid place-items-center bg-white rounded-full p-1 shadow-sm shrink-0 h-10 w-10 lg:h-12 lg:w-12"><img id="siteLogo" src="assets/img/tci-mark.png" alt="Testimony Chapel International" class="h-full w-full object-contain" width="48" height="48" /></span>
             <span class="leading-tight">
               <span class="block font-serif text-lg lg:text-xl font-700 nav-text tracking-wide">TCI<span class="text-gold-light"> TV</span></span>
-              <span class="block text-[10px] lg:text-xs tracking-[0.15em] uppercase nav-subtext">TCI TV</span>
+              <span class="block text-[10px] lg:text-xs tracking-[0.15em] uppercase nav-subtext">Testimony Chapel Int&rsquo;l &middot; Iyana Ipaja</span>
             </span>
           </a>
 
@@ -224,7 +224,7 @@
             <span class="h-px w-8 bg-gold"></span> Welcome Home
           </span>
           <h1 id="heroTitle" class="font-serif text-4xl sm:text-5xl lg:text-6xl font-700 leading-[1.1]">
-            Our Year of <span class="text-gold-light">Manifold Mercy</span>
+            Our Year of <span class="text-white">Manifold Mercy</span>
           </h1>
           <p id="heroSubtext" class="mt-6 text-lg text-blue-100/90 leading-relaxed">
             Building lives. Strengthening faith. Spreading the love of Christ. Jesus at the centre.
@@ -236,12 +236,12 @@
               Watch Live
             </a>
           </div>
-          <div class="mt-10 flex items-center gap-6 text-sm text-blue-100/80">
-            <div><span class="block text-2xl font-700 text-white" id="heroStat1Val">120K+</span><span id="heroStat1Lab">Souls Reached</span></div>
+          <div id="heroStats" class="mt-10 flex items-center gap-6 text-sm text-blue-100/80" style="display:none">
+            <div><span class="block text-2xl font-700 text-white" id="heroStat1Val"></span><span id="heroStat1Lab"></span></div>
             <div class="h-10 w-px bg-white/20"></div>
-            <div><span class="block text-2xl font-700 text-white" id="heroStat2Val">32</span><span id="heroStat2Lab">Nations</span></div>
+            <div><span class="block text-2xl font-700 text-white" id="heroStat2Val"></span><span id="heroStat2Lab"></span></div>
             <div class="h-10 w-px bg-white/20"></div>
-            <div><span class="block text-2xl font-700 text-white" id="heroStat3Val">5</span><span id="heroStat3Lab">Years of Ministry</span></div>
+            <div><span class="block text-2xl font-700 text-white" id="heroStat3Val"></span><span id="heroStat3Lab"></span></div>
           </div>
         </div>
 
@@ -251,8 +251,8 @@
             <div class="absolute -inset-4 bg-gold/20 rounded-3xl blur-2xl"></div>
             <img id="pastorHeroImg" src="assets/img/pastor-hero.jpg" alt="Pastor Moses Adetokunbo" class="relative rounded-3xl shadow-2xl ring-1 ring-white/20 w-[340px] h-[400px] object-cover object-top" width="340" height="400" />
             <div class="absolute -bottom-5 -left-5 bg-white rounded-xl shadow-xl px-5 py-3">
-              <p class="font-serif text-navy font-700 text-lg leading-none">Testimony Chapel International</p>
-              <p class="text-xs text-gray-500 mt-1">Founder & Visionary</p>
+              <p id="heroCardName" class="font-serif text-navy font-700 text-lg leading-none">Pastor Moses Adetokunbo</p>
+              <p id="heroCardTitle" class="text-xs text-gray-500 mt-1">Resident Pastor</p>
             </div>
           </div>
         </div>
