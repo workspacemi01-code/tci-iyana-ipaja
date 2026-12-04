@@ -23,26 +23,23 @@ window.MINISTRY_CONFIG = {
      Set showBank:false to hide the option. */
   showBank: true,
   bankAccount: {
-    /* The account details that were here belonged to a DIFFERENT church
-       (Corinthians International Church), along with two personal phone
-       numbers for MoMo and Opay registered to a named individual. They came
-       in with the template and have been removed.
+    /* Supplied by the church, 4 Dec 2026. The template arrived carrying a
+       DIFFERENT church's live account - Corinthians International Church,
+       1028872901, UBA - plus two personal phone numbers for MoMo and Opay.
+       All of that was removed before these details went in.
 
-       These are placeholders, written so they cannot be mistaken for real.
-       The giving flow still opens and still works - put the church's own
-       details in and it is live. Do NOT guess at a number: a wrong account
-       number here sends a member's tithe to a stranger, and nobody checks
-       digits that look plausible. */
-    name:   "Testimony Chapel International",
-    number: "ADD THE CHURCH ACCOUNT NUMBER",
-    bank:   "ADD THE BANK NAME",
+       Check the account NAME reads exactly as Zenith has it. The number is
+       what actually routes a transfer, but a name that does not match is what
+       makes a careful giver stop and ring the church to check. */
+    name:   "Testimony Chapel Int'l - Iyana Ipaja",
+    number: "1013504734",
+    bank:   "Zenith Bank",
     momo:   "",
     opay:      "",
     opayName:  "",
     paypal: "",
     note:   "Online card payment isn't available yet \u2014 please use the account above. After your transfer, fill the form below so we can confirm it and send your receipt.",
-  },
-  /* ---------- Where form submissions are emailed ----------
+  },  /* ---------- Where form submissions are emailed ----------
      Both the Contact form AND the Donation form send their
      details to this address.
        • formEndpoint = ""  → opens the visitor's email app

@@ -329,8 +329,8 @@
   // The image currently shown on the site when site_content has no override
   // (so the admin previews the REAL current image, not a placeholder).
   const IMAGE_DEFAULTS = {
-    logo_image: "assets/img/tci-mark.svg",
-    favicon_image: "assets/img/tci-mark.svg",
+    logo_image: "assets/img/tci-logo.png",
+    favicon_image: "assets/img/tci-logo.png",
     pastor_image: CFG.pastorPhoto || "",
     about_image: "https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&fit=crop&w=1000&q=80",
     live_poster: CFG.livePoster || "",
@@ -345,7 +345,7 @@
     const eff = (k) => map[k] || IMAGE_DEFAULTS[k] || "";   // effective current image
     wrap.innerHTML = IMAGE_SLOTS.map(([k, label]) => `
       <div class="bg-white rounded-xl shadow-sm border overflow-hidden">
-        <img src="${esc(eff(k) || "assets/img/tci-mark.svg")}" onerror="this.onerror=null;this.src='assets/img/tci-mark.svg'" class="w-full h-40 object-contain bg-slate-100 p-2" alt="" />
+        <img src="${esc(eff(k) || "assets/img/tci-logo.png")}" onerror="this.onerror=null;this.src='assets/img/tci-logo.png'" class="w-full h-40 object-contain bg-slate-100 p-2" alt="" />
         <div class="p-3 flex items-center justify-between gap-2">
           <span class="font-600 text-navy text-sm truncate">${label}</span>
           <button class="text-sm font-600 text-navy hover:text-gold-dark flex-none" data-edit-img="${k}">Edit</button>
@@ -537,7 +537,7 @@
         <p class="text-sm text-gray-600 line-clamp-3">“${esc(t.quote || "")}”</p>
         <div class="mt-3 flex items-center justify-between gap-2">
           <div class="flex items-center gap-2 min-w-0">
-            <img src="${esc(t.photo_url || "assets/img/tci-mark.svg")}" onerror="this.onerror=null;this.src='assets/img/tci-mark.svg'" class="h-9 w-9 rounded-full object-cover bg-slate-100" alt="" />
+            <img src="${esc(t.photo_url || "assets/img/tci-logo.png")}" onerror="this.onerror=null;this.src='assets/img/tci-logo.png'" class="h-9 w-9 rounded-full object-cover bg-slate-100" alt="" />
             <div class="min-w-0"><p class="font-600 text-navy text-sm truncate">${esc(t.name || "")}</p><p class="text-xs text-slate-400 truncate">${esc(t.location || "")}</p></div>
           </div>
           <div class="flex-none flex gap-2">

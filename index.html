@@ -9,7 +9,7 @@
   <meta name="description" content="TCI TV — the television ministry of Testimony Chapel International. Watch live services and broadcasts, request prayer, partner with us, and support the spread of the gospel." />
   <meta name="keywords" content="TCI TV, Testimony Chapel International, ministry TV, watch live, prayer, prophecy, gospel, donation, partnership, Nigeria" />
   <meta name="author" content="TCI TV" />
-  <meta name="theme-color" content="#0b1f4d" />
+  <meta name="theme-color" content="#2A166F" />
   <link rel="canonical" href="https://tci-iyana-ipaja.vercel.app/" />
 
   <!-- Open Graph / Social (what shows when the link is shared) -->
@@ -24,13 +24,13 @@
   <meta name="twitter:description" content="Watch live, request prayer, and partner with Testimony Chapel International." />
   <meta name="twitter:image" content="https://images.unsplash.com/photo-1438232992991-995b7058bbb3?w=1200&q=80" />
 
-  <link id="siteFavicon" rel="icon" type="image/png" href="assets/img/tci-mark.svg" />
-  <link id="siteAppleIcon" rel="apple-touch-icon" href="assets/img/tci-mark.svg" />
+  <link id="siteFavicon" rel="icon" type="image/png" href="assets/img/tci-mark.png" />
+  <link id="siteAppleIcon" rel="apple-touch-icon" href="assets/img/tci-mark.png" />
 
   <!-- ============ FONTS ============ -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- ============ TAILWIND CSS ============ -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -39,12 +39,12 @@
       theme: {
         extend: {
           colors: {
-            navy:  { DEFAULT: '#0b1f4d', light: '#16306e', dark: '#081634' },
-            gold:  { DEFAULT: '#c9a227', light: '#e6c45a', dark: '#a8851a' },
+            navy:  { DEFAULT: '#2A166F', light: '#3D22A0', dark: '#1A0E47' },
+            gold:  { DEFAULT: '#CD1D16', light: '#E8453E', dark: '#9E1610' },
           },
           fontFamily: {
-            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-            sans:  ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['"Archivo Black"', 'Impact', 'sans-serif'],
+            sans:  ['Archivo', 'Inter', 'system-ui', 'sans-serif'],
           },
           keyframes: {
             fadeup: { '0%': { opacity: 0, transform: 'translateY(24px)' }, '100%': { opacity: 1, transform: 'translateY(0)' } },
@@ -110,7 +110,7 @@
         <div class="flex items-center justify-between h-16 lg:h-[4.5rem]">
           <!-- Logo -->
           <a href="#hero" class="flex items-center gap-3 group">
-            <img id="siteLogo" src="assets/img/tci-mark.svg" alt="Testimony Chapel International logo" class="h-10 w-10 lg:h-12 lg:w-12" width="48" height="48" />
+            <img id="siteLogo" src="assets/img/tci-mark.png" alt="Testimony Chapel International" class="h-10 w-10 lg:h-12 lg:w-12 object-contain" width="48" height="48" />
             <span class="leading-tight">
               <span class="block font-serif text-lg lg:text-xl font-700 nav-text tracking-wide">TCI<span class="text-gold-light"> TV</span></span>
               <span class="block text-[10px] lg:text-xs tracking-[0.15em] uppercase nav-subtext">TCI TV</span>
@@ -343,7 +343,7 @@
   <!-- WATCH LIVE -->
   <!-- ===================================================== -->
   <section id="watch" class="py-12 lg:py-20 bg-navy-dark relative overflow-hidden">
-    <div class="absolute inset-0 opacity-10" style="background-image:radial-gradient(circle at 15% 20%, #e6c45a 0, transparent 35%), radial-gradient(circle at 85% 80%, #e6c45a 0, transparent 35%);"></div>
+    <div class="absolute inset-0 opacity-10" style="background-image:radial-gradient(circle at 15% 20%, #E8453E 0, transparent 35%), radial-gradient(circle at 85% 80%, #E8453E 0, transparent 35%);"></div>
     <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto reveal">
         <span class="section-eyebrow text-gold-light inline-flex items-center gap-2 justify-center">
@@ -438,7 +438,7 @@
   <!-- 4. MINISTRY IMPACT -->
   <!-- ===================================================== -->
   <section id="impact" class="py-12 lg:py-20 bg-navy relative overflow-hidden">
-    <div class="absolute inset-0 opacity-10" style="background-image:radial-gradient(circle at 20% 30%, #e6c45a 0, transparent 40%), radial-gradient(circle at 80% 70%, #e6c45a 0, transparent 40%);"></div>
+    <div class="absolute inset-0 opacity-10" style="background-image:radial-gradient(circle at 20% 30%, #E8453E 0, transparent 40%), radial-gradient(circle at 80% 70%, #E8453E 0, transparent 40%);"></div>
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <span class="section-eyebrow text-gold-light">Our Impact</span>
       <h2 id="impactHeading" class="section-title text-white">Lives Touched, Nations Reached</h2>
@@ -690,7 +690,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
       <div>
         <div class="flex items-center gap-3">
-          <img id="footerLogo" src="assets/img/tci-mark.svg" alt="Ministry logo" class="h-11 w-11" width="44" height="44" />
+          <img id="footerLogo" src="assets/img/tci-logo.png" alt="Testimony Chapel International" class="h-16 w-auto object-contain" width="160" height="64" />
           <span class="font-serif text-lg font-700 text-white">TCI TV<br/><span class="text-sm text-blue-100/70">TCI TV</span></span>
         </div>
         <p class="mt-4 text-sm leading-relaxed">Transforming lives through prayer, prophecy, and God's Word across the nations.</p>
