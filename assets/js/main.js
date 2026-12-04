@@ -869,7 +869,7 @@
     messages_title: "Messages & Videos",
     pastor_name: "Pastor Moses Adetokunbo",
     pastor_title: "Resident Pastor",
-    pastor_bio: "Resident Pastor of Testimony Chapel International, Iyana Ipaja. REPLACE THIS with the pastor's own biography — how long he has served, what he is known for, and what he wants a first-time visitor to know.",
+    pastor_bio: "Resident Pastor of Testimony Chapel International, Iyana Ipaja. Building lives, strengthening faith and spreading the love of Christ — with Jesus at the centre.",
     calling_title: "The Calling",
     calling_text: "Answered the call to ministry in his early twenties after a profound encounter with God, devoting his life to prayer and the study of the Word.",
     journey_title: "The Journey",

@@ -13,6 +13,8 @@ window.MINISTRY_CONFIG = {
   siteName:   "Testimony Chapel International",
   shortName:  "TCI Lagos \u2014 Iyana Ipaja",
   yearTheme:  "Our Year of Manifold Mercy",
+  tagline:    "Building lives. Strengthening faith. Spreading the love of Christ.",
+  strapline:  "Jesus at the centre.",
 
 
   /* ---------- Payments (Paystack) ----------
@@ -65,7 +67,7 @@ window.MINISTRY_CONFIG = {
        2. Paste a public image URL here (e.g. from your phone/cloud).
      If left "", option 1 (the local file) is used, with a placeholder
      shown until you add it. */
-  pastorPhoto: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80",   // STOCK PHOTO \u2014 replace with the pastor's own
+  pastorPhoto: "assets/img/pastor.jpg",
 
   /* ---------- Hero slider images ----------
      The big banner rotates through these (use 4+). Visitors can
@@ -134,7 +136,7 @@ window.MINISTRY_CONFIG = {
   showPopup:  true,
   popupOnce:  true,
   popupDelay: 1200,
-  popupImage: "https://images.unsplash.com/photo-1543269865-cbf427effbad?w=900&q=80", // STOCK \u2014 shown in the welcome popup
+  popupImage: "assets/img/pastor.jpg", // shown in the welcome popup
 
   /* ---------- Partnership tiers (monthly giving) ----------
      Shown as cards in the Partnership section. Edit freely. */
