@@ -5,6 +5,7 @@ re-runnable, so running it twice changes nothing.
 
 | # | File | What it does |
 | --- | --- | --- |
+| 0 | `00-reset.sql` | **Run first, once.** Drops the abandoned Next.js schema. Five of its tables share names with the ones below and `create table if not exists` will silently skip them otherwise |
 | 1 | `setup.sql` | Every table the site needs: `videos`, `hero_slides`, `contacts`, `donations`, `partners`, `admins`, `site_content`, `testimonials` |
 | 2 | `admin.sql` | Who may edit. Creates the `admins` row and the write policies |
 | 3 | `storage.sql` | The `media` bucket, so the admin can upload images |
