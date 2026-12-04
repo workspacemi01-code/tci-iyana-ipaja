@@ -37,6 +37,28 @@ admins  contacts  donations  hero_slides  media  partners  site_content  testimo
 `/admin.html` writes to, and it did not exist in the old schema at all. Running
 the wrong one leaves an admin that signs in and then fails on every save.
 
+## Sign-in not working, for any reason
+
+Run **`fix-admin-login.sql`**. One file, safe to run on an account that does
+not exist yet, one the dashboard made, or one the earlier broken script made.
+It creates or repairs the account, sets the password to `admin@tci.com`,
+confirms the email, adds the email identity, adds the `admins` row, and then
+prints four columns that must all be true:
+
+```
+email          confirmed   password_ok   has_identity   can_edit
+admin@tci.com  true        true          true           true
+```
+
+If one is false, that is the fault:
+
+| Column | false means |
+| --- | --- |
+| `confirmed` | the email was never confirmed |
+| `password_ok` | the stored hash does not match the password |
+| `has_identity` | no `auth.identities` row &mdash; this returns "Invalid login credentials" to a correct password |
+| `can_edit` | signs in fine, then every save fails |
+
 ## If sign-in says "Database error querying schema"
 
 That is not a password problem and not a schema problem in the usual sense. It
