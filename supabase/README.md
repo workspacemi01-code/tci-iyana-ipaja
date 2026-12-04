@@ -36,3 +36,36 @@ admins  contacts  donations  hero_slides  media  partners  site_content  testimo
 `site_content` in particular is the key/value table every text field in
 `/admin.html` writes to, and it did not exist in the old schema at all. Running
 the wrong one leaves an admin that signs in and then fails on every save.
+
+## If sign-in says "Database error querying schema"
+
+That is not a password problem and not a schema problem in the usual sense. It
+means an `auth.users` row exists with NULL in the token columns Supabase's auth
+service reads as plain strings. It cannot scan NULL into a string, so it fails
+**before** it looks at the password — which is why the message says nothing
+about credentials and the account looks perfectly fine in the dashboard.
+
+An earlier version of `create-login.sql` created exactly that row. Run this:
+
+```sql
+update auth.users set
+  confirmation_token         = coalesce(confirmation_token, ''),
+  recovery_token             = coalesce(recovery_token, ''),
+  email_change               = coalesce(email_change, ''),
+  email_change_token_new     = coalesce(email_change_token_new, ''),
+  email_change_token_current = coalesce(email_change_token_current, ''),
+  phone_change               = coalesce(phone_change, ''),
+  phone_change_token         = coalesce(phone_change_token, ''),
+  reauthentication_token     = coalesce(reauthentication_token, '')
+where email = 'admin@tci.com';
+```
+
+The current `create-login.sql` writes empty strings on insert and includes this
+repair as step 2b, so running the whole file again also fixes it.
+
+### Or avoid the whole class of problem
+
+Delete the user in **Authentication → Users**, add them again through that
+screen with *Auto Confirm User* ticked, then run only step 3 of
+`create-login.sql` (the `admins` insert). The dashboard writes every column the
+auth service expects; a hand-written INSERT has to get all of them right.
