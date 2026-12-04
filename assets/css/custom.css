@@ -19,7 +19,7 @@
 html { -webkit-text-size-adjust: 100%; }
 body { overflow-x: hidden; }
 section[id] { scroll-margin-top: 5.5rem; }   /* offset for the fixed header */
-::selection { background: var(--gold-light); color: var(--navy-dark); }
+::selection { background: var(--gold-light); color: #fff; }
 
 /* Font-weight helpers used in markup */
 .font-500 { font-weight: 500; }
@@ -122,7 +122,7 @@ section[id] { scroll-margin-top: 5.5rem; }   /* offset for the fixed header */
 .timeline-dot {
   flex: none; display: inline-flex; align-items: center; justify-content: center;
   height: 2rem; width: 2rem; border-radius: 9999px; font-weight: 700; font-size: .85rem;
-  background: var(--gold); color: var(--navy-dark);
+  background: var(--gold); color: #fff;
 }
 
 /* ---------- Stats ---------- */
@@ -166,7 +166,7 @@ section[id] { scroll-margin-top: 5.5rem; }   /* offset for the fixed header */
 }
 .sermon-card:hover .play-overlay { opacity: 1; }
 .play-overlay svg {
-  background: var(--gold); color: var(--navy-dark); border-radius: 9999px; padding: .55rem;
+  background: var(--gold); color: #fff; border-radius: 9999px; padding: .55rem;
   height: 3rem; width: 3rem; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
 }
 .btn-watch {
@@ -188,7 +188,7 @@ section[id] { scroll-margin-top: 5.5rem; }   /* offset for the fixed header */
 .partner-check {
   flex: none; display: inline-flex; align-items: center; justify-content: center;
   height: 1.75rem; width: 1.75rem; border-radius: 9999px;
-  background: var(--gold); color: var(--navy-dark); font-weight: 700; font-size: .9rem;
+  background: var(--gold); color: #fff; font-weight: 700; font-size: .9rem;
 }
 
 /* ---------- Partnership tiers ---------- */
@@ -202,7 +202,7 @@ section[id] { scroll-margin-top: 5.5rem; }   /* offset for the fixed header */
   border-color: var(--gold); box-shadow: 0 16px 40px rgba(205, 29, 22, 0.3);
 }
 .tier-badge {
-  position: absolute; top: -.7rem; right: 1rem; background: var(--gold); color: var(--navy-dark);
+  position: absolute; top: -.7rem; right: 1rem; background: var(--gold); color: #fff;
   font-size: .68rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
   padding: .25rem .7rem; border-radius: 9999px;
 }
@@ -247,7 +247,7 @@ section[id] { scroll-margin-top: 5.5rem; }   /* offset for the fixed header */
   display: inline-flex; align-items: center; justify-content: center; height: 2.4rem; width: 2.4rem;
   border-radius: 9999px; background: rgba(255, 255, 255, 0.08); color: #fff; transition: .25s;
 }
-.social-icon:hover { background: var(--gold); color: var(--navy-dark); transform: translateY(-3px); }
+.social-icon:hover { background: var(--gold); color: #fff; transform: translateY(-3px); }
 
 /* ---------- Scroll reveal ---------- */
 .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
@@ -264,7 +264,7 @@ section[id] { scroll-margin-top: 5.5rem; }   /* offset for the fixed header */
   border-radius: 9999px; background: rgba(8, 22, 52, 0.4); color: #fff; border: 1px solid rgba(255,255,255,.25);
   transition: background .2s; cursor: pointer; backdrop-filter: blur(2px);
 }
-.hero-arrow:hover { background: var(--gold); color: var(--navy-dark); }
+.hero-arrow:hover { background: var(--gold); color: #fff; }
 .hero-dots { position: absolute; bottom: 1.5rem; left: 50%; transform: translateX(-50%); z-index: 20; display: flex; gap: .5rem; }
 .hero-dot { height: .55rem; width: .55rem; border-radius: 9999px; background: rgba(255,255,255,.45); cursor: pointer; transition: .25s; }
 .hero-dot.active { background: var(--gold-light); width: 1.5rem; }
@@ -278,7 +278,7 @@ section[id] { scroll-margin-top: 5.5rem; }   /* offset for the fixed header */
 .live-poster > * { position: relative; }
 .live-play {
   height: 4.5rem; width: 4.5rem; border-radius: 9999px; display: flex; align-items: center; justify-content: center;
-  background: var(--gold); color: var(--navy-dark); box-shadow: 0 10px 30px rgba(0,0,0,.4); transition: transform .2s;
+  background: var(--gold); color: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.4); transition: transform .2s;
 }
 .live-poster:hover .live-play { transform: scale(1.08); }
 
