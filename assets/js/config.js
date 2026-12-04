@@ -6,6 +6,15 @@
    ========================================================= */
 window.MINISTRY_CONFIG = {
 
+  /* ---------- The church, in its own words ----------
+     Taken from the Instagram bio. The hero headline itself is NOT here - it
+     is `hero_title` in the database, editable in the admin - so these are the
+     church's identity, not display copy pretending to be settings. */
+  siteName:   "Testimony Chapel International",
+  shortName:  "TCI Lagos \u2014 Iyana Ipaja",
+  yearTheme:  "Our Year of Manifold Mercy",
+
+
   /* ---------- Payments (Paystack) ----------
      Paste your public key to accept real donations.
      Leave "" to stay in safe demo mode.
@@ -157,11 +166,15 @@ window.MINISTRY_CONFIG = {
      These also feed the footer and WhatsApp button.
      Use full international format (no +, no spaces) for whatsapp. */
   contact: {
-    /* The WhatsApp number that was here (2347061220312) was a personal number
-       belonging to the template's author. Removed. Everything below is a
-       placeholder: an address and a phone number on a church site are things
-       people act on - they drive there, they ring it. */
-    address:  "ADD THE CHURCH ADDRESS \u2014 Iyana Ipaja, Lagos",
+    /* From the church's Instagram bio. Aboru/Peace Estate sits in the Iyana
+       Ipaja area of Alimosho, Lagos, so the fuller form is written out - a
+       visitor typing this into Maps needs the city, and the bio assumes you
+       already know it.
+
+       Phone and WhatsApp are still blank. The bio does not carry a number and
+       nothing here is invented: a wrong number on a church page is somebody
+       standing outside a locked gate. */
+    address:  "24 Wale Famutimi Street, Peace Estate, Aboru, Iyana Ipaja, Lagos",
     email:    "info@testimonychapel.org",
     phone:    "",
     whatsapp: "",
