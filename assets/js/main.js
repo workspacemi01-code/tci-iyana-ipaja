@@ -867,6 +867,11 @@
     ondemand_title: "Watch Anytime, Anywhere",
     ondemand_subtext: "Tap any broadcast to watch it right here — services, crusades and outreaches, worship and the Word.",
     messages_title: "Messages & Videos",
+    founder_heading: "Testimony Chapel International",
+    founder_name: "Founder & Visionary",
+    founder_text: "Testimony Chapel International is a Christ-centred church family, building lives, strengthening faith and spreading the love of Christ. This is the Iyana Ipaja branch, serving Aboru, Peace Estate and the communities around them.",
+    founder_text2: "REPLACE THIS from the admin with the ministry's own account of itself \u2014 when it was founded, by whom, and what it has been raised up to do.",
+    founder_image: "assets/img/founder.jpg",
     pastor_name: "Pastor Moses Adetokunbo",
     pastor_title: "Resident Pastor",
     pastor_bio: "Resident Pastor of Testimony Chapel International, Iyana Ipaja. Building lives, strengthening faith and spreading the love of Christ — with Jesus at the centre.",
@@ -892,6 +897,11 @@
     set("#ondemandSub", g("ondemand_subtext"));
     set("#messagesTitle", g("messages_title"));
     // Pastor section text
+    // About the church / the founder
+    set("#founderHeading", g("founder_heading"));
+    set("#founderName", g("founder_name"));
+    set("#founderText", g("founder_text"));
+    set("#founderText2", g("founder_text2"));
     set("#pastorName", g("pastor_name"));
     set("#pastorTitle", g("pastor_title"));
     set("#pastorBio", g("pastor_bio"));
@@ -938,6 +948,7 @@
     const setImg = (sel, val) => { const el = $(sel); if (el && val) el.src = val; };
     setImg("#aboutImg", CONTENT.about_image);
     if (CONTENT.pastor_image) { setImg("#pastorHeroImg", CONTENT.pastor_image); setImg("#pastorImg", CONTENT.pastor_image); }
+    if (CONTENT.founder_image) setImg("#founderImg", CONTENT.founder_image);
     setImg("#welcomeImage", CONTENT.popup_image);
     // Logo — drives the header and footer marks
     if (CONTENT.logo_image) {
