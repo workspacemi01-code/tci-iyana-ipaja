@@ -16,7 +16,10 @@ create extension if not exists pgcrypto with schema extensions;
 insert into auth.users (
   instance_id, id, aud, role, email, encrypted_password,
   email_confirmed_at, created_at, updated_at,
-  raw_app_meta_data, raw_user_meta_data
+  raw_app_meta_data, raw_user_meta_data,
+  confirmation_token, recovery_token, email_change,
+  email_change_token_new, email_change_token_current,
+  phone_change, phone_change_token, reauthentication_token
 )
 select
   '00000000-0000-0000-0000-000000000000', gen_random_uuid(),
@@ -24,7 +27,17 @@ select
   'admin@tci.com',
   extensions.crypt('admin@tci.com', extensions.gen_salt('bf')),
   now(), now(), now(),
-  '{"provider":"email","providers":["email"]}'::jsonb, '{}'::jsonb
+  '{"provider":"email","providers":["email"]}'::jsonb, '{}'::jsonb,
+  -- EMPTY STRINGS, NOT NULL. This is the whole reason the first version of
+  -- this script produced "Database error querying schema" on every sign-in.
+  --
+  -- Supabase's auth service reads these token columns into plain string
+  -- fields. A hand-written INSERT leaves them NULL, the service cannot scan
+  -- NULL into a string, and it fails BEFORE it ever looks at the password - so
+  -- the error says nothing about credentials and the account looks perfectly
+  -- correct in the dashboard. The dashboard's own "Add user" writes empty
+  -- strings here, which is why creating the user through the UI never hits it.
+  '', '', '', '', '', '', '', ''
 where not exists (select 1 from auth.users where email = 'admin@tci.com');
 
 -- 2. The email identity.
@@ -48,6 +61,21 @@ where u.email = 'admin@tci.com'
     select 1 from auth.identities i
     where i.user_id = u.id and i.provider = 'email'
   );
+
+-- 2b. Repair an account the EARLIER version of this script created.
+--
+-- Harmless if there is nothing to repair. Run it if sign-in answers "Database
+-- error querying schema" - that is this and nothing else.
+update auth.users set
+  confirmation_token         = coalesce(confirmation_token, ''),
+  recovery_token             = coalesce(recovery_token, ''),
+  email_change               = coalesce(email_change, ''),
+  email_change_token_new     = coalesce(email_change_token_new, ''),
+  email_change_token_current = coalesce(email_change_token_current, ''),
+  phone_change               = coalesce(phone_change, ''),
+  phone_change_token         = coalesce(phone_change_token, ''),
+  reauthentication_token     = coalesce(reauthentication_token, '')
+where email = 'admin@tci.com';
 
 -- 3. The allow-list. Signing in and being allowed to edit are separate.
 insert into public.admins (email) values ('admin@tci.com')
