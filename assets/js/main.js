@@ -980,6 +980,20 @@
     set("#heroStat1Val", CONTENT.hero_stat1_value); set("#heroStat1Lab", CONTENT.hero_stat1_label);
     set("#heroStat2Val", CONTENT.hero_stat2_value); set("#heroStat2Lab", CONTENT.hero_stat2_label);
     set("#heroStat3Val", CONTENT.hero_stat3_value); set("#heroStat3Lab", CONTENT.hero_stat3_label);
+    /* Three empty boxes with labels under them look broken. The counters were
+       another ministry's claims and are blank until this church supplies its
+       own, so the whole row hides rather than showing a gap. */
+    (function hideEmptyStats() {
+      const vals = ["#heroStat1Val", "#heroStat2Val", "#heroStat3Val"]
+        .map((sel) => (document.querySelector(sel) || {}).textContent || "");
+      const row = document.querySelector("#heroStats");
+      if (row) row.style.display = vals.some((v) => v.trim()) ? "" : "none";
+    })();
+    /* The card over the hero photograph names whoever the Pastor fields name.
+       It was hard-coded to the Founder under a photograph of the Resident
+       Pastor - two different men. */
+    set("#heroCardName", g("pastor_name"));
+    set("#heroCardTitle", g("pastor_title"));
     // Section headings that previously had no admin control
     set("#giveHeading", CONTENT.give_heading);
     set("#giveIntro", CONTENT.give_intro);
