@@ -171,12 +171,13 @@ window.MINISTRY_CONFIG = {
        visitor typing this into Maps needs the city, and the bio assumes you
        already know it.
 
-       Phone and WhatsApp are still blank. The bio does not carry a number and
-       nothing here is invented: a wrong number on a church page is somebody
-       standing outside a locked gate. */
+       The WhatsApp number is the church's own, given 4 Dec 2026. It is stored
+       as digits with no plus and no spaces because wa.me takes it that way;
+       main.js strips anything else, but storing it clean means the link works
+       even where it is used raw. */
     address:  "24 Wale Famutimi Street, Peace Estate, Aboru, Iyana Ipaja, Lagos",
     email:    "info@testimonychapel.org",
-    phone:    "",
-    whatsapp: "",
+    phone:    "+234 806 006 4106",
+    whatsapp: "2348060064106",
   },
 };
